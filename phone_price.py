@@ -32,7 +32,7 @@ while True:
         if battery >= 0 and battery <= 100:
             break
         else:
-            print("треба знчення від 0 до 100")
+            print("треба значення від 0 до 100")
             
     except ValueError:
         print("Помилка: треба цифри")       
