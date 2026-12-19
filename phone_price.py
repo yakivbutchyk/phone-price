@@ -1,28 +1,29 @@
-BATTERY_DISCOUNT = 1500
-SCRATCHED_SCREEN_DISCOUNT = 1000
-BROKEN_SCREEN_DISCOUNT = 3000
+BATTERY_RATE = 0.15
+SCRATCHED_SCREEN_RATE = 0.1
+BROKEN_SCREEN_RATE = 0.25
 
 
 def calculate_price(base_price, battery, screen):
     if battery < 80:
-        base_price -= BATTERY_DISCOUNT
+        base_price -= base_price * BATTERY_RATE
 
     if screen == "ok":
         pass
     elif screen == "scratched":
-        base_price -= SCRATCHED_SCREEN_DISCOUNT
+        base_price -= base_price * SCRATCHED_SCREEN_RATE
     elif screen == "broken":
-        base_price -= BROKEN_SCREEN_DISCOUNT
+        base_price -= base_price * BROKEN_SCREEN_RATE
     else:
         print("не відомий стан екрану")
 
-    if base_price < 0:
-        base_price = 0
     return base_price
 while True:
     try:
         base_price = float(input("яка базова ціна: "))
-        break
+        if base_price > 0:
+            break
+        else:
+            print("ціна не може бути від'ємною")
 
     except ValueError:
         print("Помилка: треба цифри")
