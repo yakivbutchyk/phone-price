@@ -30,7 +30,6 @@ def ask_price():
 
         except ValueError:
             print("Помилка: треба цифри")
-base_price = ask_price()
 
 
 def ask_battery():
@@ -44,7 +43,6 @@ def ask_battery():
                 
         except ValueError:
             print("Помилка: треба цифри")       
-battery = ask_battery()
 
 
 def ask_screen():
@@ -54,8 +52,10 @@ def ask_screen():
             return screen
         else:
             print("тільки ok, scratched або broken")
-screen = ask_screen()
-    
 
+
+base_price = ask_price()
+battery = ask_battery()
+screen = ask_screen()
 final_price = calculate_price(base_price, battery, screen)
 print(final_price)
