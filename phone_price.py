@@ -17,32 +17,45 @@ def calculate_price(base_price, battery, screen):
         print("не відомий стан екрану")
 
     return base_price
-while True:
-    try:
-        base_price = float(input("яка базова ціна: "))
-        if base_price > 0:
-            break
-        else:
-            print("ціна не може бути від'ємною")
 
-    except ValueError:
-        print("Помилка: треба цифри")
-while True:        
-    try:    
-        battery = float(input("яка ємність АКБ: "))
-        if battery >= 0 and battery <= 100:
-            break
+
+def ask_price(): 
+    while True:
+        try:
+            base_price = float(input("яка базова ціна: "))
+            if base_price > 0:
+                return base_price
+            else:
+                print("ціна має бути більше 0")
+
+        except ValueError:
+            print("Помилка: треба цифри")
+base_price = ask_price()
+
+
+def ask_battery():
+    while True:        
+        try:    
+            battery = float(input("яка ємність АКБ: "))
+            if battery >= 0 and battery <= 100:
+                return battery
+            else:
+                print("треба значення від 0 до 100")
+                
+        except ValueError:
+            print("Помилка: треба цифри")       
+battery = ask_battery()
+
+
+def ask_screen():
+    while True:
+        screen = input("який стан екрану: ").lower()
+        if screen == "ok" or screen == "scratched" or screen == "broken":
+            return screen
         else:
-            print("треба значення від 0 до 100")
-            
-    except ValueError:
-        print("Помилка: треба цифри")       
-while True:
-    screen = input("який стан екрану: ").lower()
-    if screen == "ok" or screen == "scratched" or screen == "broken":
-        break
-    else:
-        print("тільки ok, scratched або broken")
+            print("тільки ok, scratched або broken")
+screen = ask_screen()
+    
 
 final_price = calculate_price(base_price, battery, screen)
 print(final_price)
