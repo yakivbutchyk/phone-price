@@ -19,6 +19,18 @@ def calculate_price(base_price, battery, screen):
     return base_price
 
 
+def ask_count():
+    while True:
+        try:
+            count = int(input("кількість телефонів: "))
+            if count > 0:
+                return count
+            else:
+                print("кількість не може бути меншою за 1")
+        except ValueError:
+            print("Помилка: треба ціле число")
+
+
 def ask_price(): 
     while True:
         try:
@@ -27,9 +39,8 @@ def ask_price():
                 return base_price
             else:
                 print("ціна має бути більше 0")
-
         except ValueError:
-            print("Помилка: треба цифри")
+            print("Помилка: треба число")
 
 
 def ask_battery():
@@ -40,7 +51,6 @@ def ask_battery():
                 return battery
             else:
                 print("треба значення від 0 до 100")
-                
         except ValueError:
             print("Помилка: треба цифри")       
 
@@ -53,9 +63,14 @@ def ask_screen():
         else:
             print("тільки ok, scratched або broken")
 
+count = ask_count()
 
-base_price = ask_price()
-battery = ask_battery()
-screen = ask_screen()
-final_price = calculate_price(base_price, battery, screen)
-print(final_price)
+prices = []
+for i in range(count):
+    base_price = ask_price()
+    battery = ask_battery()
+    screen = ask_screen()
+    final_price = calculate_price(base_price, battery, screen)
+    prices.append(final_price)
+
+print(prices)
