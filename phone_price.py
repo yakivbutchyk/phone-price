@@ -72,5 +72,7 @@ for i in range(count):
     screen = ask_screen()
     final_price = calculate_price(base_price, battery, screen)
     prices.append(final_price)
-
-print(prices)
+for price in prices:
+    print(price)
+total = sum(prices)
+print("Разом:",total)
