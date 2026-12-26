@@ -63,16 +63,17 @@ def ask_screen():
         else:
             print("тільки ok, scratched або broken")
 
-count = ask_count()
+if __name__ == "__main__":
+    count = ask_count()
 
-prices = []
-for i in range(count):
-    base_price = ask_price()
-    battery = ask_battery()
-    screen = ask_screen()
-    final_price = calculate_price(base_price, battery, screen)
-    prices.append(final_price)
-for price in prices:
-    print(price)
-total = sum(prices)
-print("Разом:",total)
+    prices = []
+    for i in range(count):
+        base_price = ask_price()
+        battery = ask_battery()
+        screen = ask_screen()
+        final_price = calculate_price(base_price, battery, screen)
+        prices.append(final_price)
+    for price in prices:
+        print(price)
+    total = sum(prices)
+    print("Разом:",total)
