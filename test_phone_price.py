@@ -1,3 +1,4 @@
+import pytest
 from phone_price import calculate_price
 
 
@@ -18,3 +19,7 @@ def test_good_battery_broken_screen():
 
 def test_weak_battery_scratched_screen():
     assert calculate_price(10000, 70, "scratched") == 7650
+
+def test_unknown_screen_raises_error():
+    with pytest.raises(ValueError):
+        calculate_price(10000, 90, "cracked")

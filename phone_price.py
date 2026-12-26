@@ -14,7 +14,7 @@ def calculate_price(base_price, battery, screen):
     elif screen == "broken":
         base_price -= base_price * BROKEN_SCREEN_RATE
     else:
-        print("не відомий стан екрану")
+        raise ValueError("невідомий стан екрану")
 
     return base_price
 
