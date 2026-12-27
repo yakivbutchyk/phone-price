@@ -1,5 +1,5 @@
 import pytest
-from phone_price import calculate_price
+from phone_price import calculate_price, save_result, load_result
 
 
 def test_ok_screen_good_battery():
@@ -23,3 +23,9 @@ def test_weak_battery_scratched_screen():
 def test_unknown_screen_raises_error():
     with pytest.raises(ValueError):
         calculate_price(10000, 90, "cracked")
+
+def test_save_and_load_prices(tmp_path):
+    file = tmp_path / "test_prices.csv"
+    prices = [10000, 8500, 9000]
+    save_result(prices, file)
+    assert load_result(file) == prices

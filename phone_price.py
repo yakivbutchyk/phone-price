@@ -1,3 +1,5 @@
+import csv
+
 BATTERY_RATE = 0.15
 SCRATCHED_SCREEN_RATE = 0.1
 BROKEN_SCREEN_RATE = 0.25
@@ -63,6 +65,24 @@ def ask_screen():
         else:
             print("тільки ok, scratched або broken")
 
+def save_result(prices, filename):
+    with open(filename, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["phone", "price"])
+        for i, price in enumerate(prices, start=1):
+            writer.writerow([i, price])
+
+
+def load_result(filename):
+    with open(filename, "r", newline="", encoding="utf-8") as f:
+        reader = csv.reader(f)
+        next(reader)
+        prices = []
+        for row in reader:
+            prices.append(float(row[1]))
+        return prices
+
+
 if __name__ == "__main__":
     count = ask_count()
 
@@ -77,3 +97,5 @@ if __name__ == "__main__":
         print(price)
     total = sum(prices)
     print("Разом:",total)
+    save_result(prices, "prices.csv")
+    print(load_result("prices.csv"))
