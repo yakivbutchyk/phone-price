@@ -1,5 +1,5 @@
 import pytest
-from phone_price import calculate_price, save_result, load_result
+from phone_price import calculate_price, save_result, load_result, Phone
 
 
 def test_ok_screen_good_battery():
@@ -29,3 +29,13 @@ def test_save_and_load_prices(tmp_path):
     prices = [10000, 8500, 9000]
     save_result(prices, file)
     assert load_result(file) == prices
+
+def test_phone_final_price():
+    phone = Phone(10000, 70, "scratched")
+    assert phone.final_price() == 7650
+
+
+def test_phone_final_price_invalid_screen():
+    phone = Phone(23000, 90, "cracked")
+    with pytest.raises(ValueError, match="невідомий стан екрану"):
+        phone.final_price()

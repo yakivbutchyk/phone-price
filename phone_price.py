@@ -17,8 +17,17 @@ def calculate_price(base_price, battery, screen):
         base_price -= base_price * BROKEN_SCREEN_RATE
     else:
         raise ValueError("невідомий стан екрану")
-
     return base_price
+
+
+class Phone:
+    def __init__(self, price, battery, screen):
+        self.price = price
+        self.battery = battery
+        self.screen = screen
+
+    def final_price(self):
+        return calculate_price(self.price, self.battery, self.screen)
 
 
 def ask_count():
@@ -91,7 +100,8 @@ if __name__ == "__main__":
         base_price = ask_price()
         battery = ask_battery()
         screen = ask_screen()
-        final_price = calculate_price(base_price, battery, screen)
+        phone = Phone(base_price, battery, screen)
+        final_price = phone.final_price()
         prices.append(final_price)
     for price in prices:
         print(price)
