@@ -1,22 +1,21 @@
 import csv
 
 BATTERY_RATE = 0.15
-SCRATCHED_SCREEN_RATE = 0.1
-BROKEN_SCREEN_RATE = 0.25
+SCREEN_RATES = {
+    "ok": 0,
+    "scratched": 0.1,
+    "broken": 0.25,
+    "dead_pixels": 0.2,
+}
 
 
 def calculate_price(base_price, battery, screen):
     if battery < 80:
         base_price -= base_price * BATTERY_RATE
 
-    if screen == "ok":
-        pass
-    elif screen == "scratched":
-        base_price -= base_price * SCRATCHED_SCREEN_RATE
-    elif screen == "broken":
-        base_price -= base_price * BROKEN_SCREEN_RATE
-    else:
+    if screen not in SCREEN_RATES:
         raise ValueError("невідомий стан екрану")
+    base_price = base_price * (1 - SCREEN_RATES[screen])
     return base_price
 
 
@@ -69,10 +68,11 @@ def ask_battery():
 def ask_screen():
     while True:
         screen = input("який стан екрану: ").lower()
-        if screen == "ok" or screen == "scratched" or screen == "broken":
+        if screen in SCREEN_RATES:
             return screen
         else:
-            print("тільки ok, scratched або broken")
+            print("тільки: " + ", ".join(SCREEN_RATES))
+            
 
 def save_result(prices, filename):
     with open(filename, "w", newline="", encoding="utf-8") as f:
