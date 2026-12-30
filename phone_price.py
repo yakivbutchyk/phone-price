@@ -20,7 +20,8 @@ def calculate_price(base_price, battery, screen):
 
 
 class Phone:
-    def __init__(self, price, battery, screen):
+    def __init__(self, model, price, battery, screen):
+        self.model = model
         self.price = price
         self.battery = battery
         self.screen = screen
@@ -41,7 +42,7 @@ def ask_count():
             print("Помилка: треба ціле число")
 
 
-def ask_price(): 
+def ask_price():
     while True:
         try:
             base_price = float(input("яка базова ціна: "))
@@ -54,15 +55,15 @@ def ask_price():
 
 
 def ask_battery():
-    while True:        
-        try:    
+    while True:
+        try:
             battery = float(input("яка ємність АКБ: "))
             if battery >= 0 and battery <= 100:
                 return battery
             else:
                 print("треба значення від 0 до 100")
         except ValueError:
-            print("Помилка: треба цифри")       
+            print("Помилка: треба цифри")
 
 
 def ask_screen():
@@ -72,7 +73,7 @@ def ask_screen():
             return screen
         else:
             print("тільки: " + ", ".join(SCREEN_RATES))
-            
+
 
 def save_result(prices, filename):
     with open(filename, "w", newline="", encoding="utf-8") as f:
@@ -92,15 +93,26 @@ def load_result(filename):
         return prices
 
 
+def ask_model():
+    while True:
+        model = input("яка модель телефону: ").strip()
+        if model:
+            return model
+        print("Модель не може бути порожньою")
+
+
 if __name__ == "__main__":
     count = ask_count()
 
     prices = []
+    phones = []
     for i in range(count):
+        model = ask_model()
         base_price = ask_price()
         battery = ask_battery()
         screen = ask_screen()
-        phone = Phone(base_price, battery, screen)
+        phone = Phone(model, base_price, battery, screen)
+        phones.append(phone)
         final_price = phone.final_price()
         prices.append(final_price)
     for price in prices:
@@ -109,3 +121,6 @@ if __name__ == "__main__":
     print("Разом:",total)
     save_result(prices, "prices.csv")
     print(load_result("prices.csv"))
+    print("Звіт:")
+    for phone in sorted(phones, key=lambda p: p.final_price(), reverse=True):
+        print(f"{phone.model}: {phone.final_price()}")

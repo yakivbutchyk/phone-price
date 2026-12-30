@@ -39,12 +39,12 @@ def test_save_and_load_prices(tmp_path):
 
 
 def test_phone_final_price():
-    phone = Phone(10000, 70, "scratched")
+    phone = Phone("iPhone XS", 10000, 70, "scratched")
     assert phone.final_price() == 7650
 
 
 def test_phone_final_price_invalid_screen():
-    phone = Phone(23000, 90, "cracked")
+    phone = Phone("iPhone 14", 23000, 90, "cracked")
     with pytest.raises(ValueError, match="невідомий стан екрану"):
         phone.final_price()
 
