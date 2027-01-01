@@ -83,6 +83,14 @@ def save_result(prices, filename):
             writer.writerow([i, price])
 
 
+def make_report(phones):
+    sorted_phones = sorted(phones, key=lambda p: p.final_price(), reverse=True)
+    lines = []
+    for phone in sorted_phones:
+        lines.append(f"{phone.model}: {phone.final_price()}")
+    return lines
+
+
 def load_result(filename):
     with open(filename, "r", newline="", encoding="utf-8") as f:
         reader = csv.reader(f)
@@ -115,12 +123,10 @@ if __name__ == "__main__":
         phones.append(phone)
         final_price = phone.final_price()
         prices.append(final_price)
-    for price in prices:
-        print(price)
     total = sum(prices)
     print("Разом:",total)
     save_result(prices, "prices.csv")
     print(load_result("prices.csv"))
     print("Звіт:")
-    for phone in sorted(phones, key=lambda p: p.final_price(), reverse=True):
-        print(f"{phone.model}: {phone.final_price()}")
+    for line in make_report(phones):
+        print(line)

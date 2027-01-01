@@ -1,5 +1,5 @@
 import pytest
-from phone_price import calculate_price, save_result, load_result, Phone
+from phone_price import calculate_price, save_result, load_result, Phone, make_report
 
 
 def test_ok_screen_good_battery():
@@ -51,3 +51,16 @@ def test_phone_final_price_invalid_screen():
 
 def test_good_battery_dead_pixels_screen():
     assert calculate_price(10000, 90, "dead_pixels") == 8000
+
+
+def test_make_report():
+    phones = [
+        Phone("iPhone 11", 11000, 67, "scratched"),
+        Phone("iPhone 18 pro", 89000, 99, "broken"),
+        Phone("iPhone 14", 23000, 90, "dead_pixels"),
+    ]
+    assert make_report(phones) == [
+        "iPhone 18 pro: 66750.0",
+        "iPhone 14: 18400.0",
+        "iPhone 11: 8415.0",
+    ]
